@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Coral Reef Analyzer</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+    <nav>
+
+        <h2>CoralGuard</h2>
+
+        <div>
+            <a href="/">Home</a>
+            <a href="/dashboard">Dashboard</a>
+            <a href="/info">Information</a>
+            <a href="/analyzer">Analyzer</a>
+        </div>
+
+    </nav>
+
+    <!-- HERO SECTION -->
+
+    <section class="info-hero">
+
+        <h1>Environmental Reef Analyzer</h1>
+
+        <p>
+            Input environmental conditions to analyze
+            coral reef health and receive conservation recommendations.
+        </p>
+
+    </section>
+
+    <!-- ANALYZER FORM -->
+
+    <section class="analyzer-section">
+
+        <form method="POST">
+
+            <input
+                type="number"
+                step="0.1"
+                name="coral_cover"
+                placeholder="Coral Cover Percentage"
+                required
+            >
+
+            <input
+                type="number"
+                step="0.1"
+                name="temperature"
+                placeholder="Water Temperature °C"
+                required
+            >
+
+            <input
+                type="number"
+                step="0.1"
+                name="salinity"
+                placeholder="Ocean Salinity"
+                required
+            >
+
+            <input
+                type="number"
+                step="0.1"
+                name="nitrate"
+                placeholder="Nitrate Concentration"
+                required
+            >
+
+            <button type="submit">
+
+                Analyze Reef Condition
+
+            </button>
+
+        </form>
+
+        {% if result %}
+
+        <div class="result-card">
+
+            <h2>{{ result }}</h2>
+
+            <h3>Reef Health Score: {{ reef_score }}/100</h3>
+
+            <p>{{ recommendation }}</p>
+
+        </div>
+
+        {% endif %}
+
+    </section>
+
+</body>
+
+</html>

@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Coral Reef Dashboard</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+<body>
+
+    <nav>
+
+        <h2>CoralGuard</h2>
+
+        <div>
+            <a href="/">Home</a>
+            <a href="/dashboard">Dashboard</a>
+            <a href="/info">Information</a> 
+            <a href="/analyzer">Analyzer</a>
+        </div>
+
+    </nav>
+
+    <section class="dashboard-page">
+
+        <h1>Coral Reef Health Analytics</h1>
+
+        <!-- LIVE ANALYTICS CARDS -->
+
+        <div class="stats-container">
+
+            <div class="stat-card">
+
+                <h3>Latest Coral Cover</h3>
+
+                <p>{{ latest_coral }}%</p>
+
+            </div>
+
+            <div class="stat-card">
+
+                <h3>Water Temperature</h3>
+
+                <p>{{ latest_temp }}°C</p>
+
+            </div>
+
+            <div class="stat-card">
+
+                <h3>Salinity</h3>
+
+                <p>{{ latest_salinity }}</p>
+
+            </div>
+
+            <div class="stat-card">
+
+                <h3>Nitrate Level</h3>
+
+                <p>{{ latest_nitrate }}</p>
+
+            </div>
+
+            <!-- WARNING SYSTEM -->
+
+            <div class="stat-card warning-card">
+
+                <h3>Reef Warning System</h3>
+
+                <p>{{ reef_warning }}</p>
+
+            </div>
+
+        </div>
+
+        <!-- CHARTS -->
+
+        <div class="graph-container">
+
+            <canvas id="coralChart"></canvas>
+
+        </div>
+
+        <div class="graph-container">
+
+            <canvas id="temperatureChart"></canvas>
+
+        </div>
+
+        <div class="graph-container">
+
+            <canvas id="salinityChart"></canvas>
+
+        </div>
+
+        <div class="graph-container">
+
+            <canvas id="nitrateChart"></canvas>
+
+        </div>
+
+    </section>
+
+<script>
+
+const years = {{ years | tojson }};
+
+const coralCover = {{ coral_cover | tojson }};
+
+const waterTemperature = {{ temperatures | tojson }};
+
+const salinity = {{ salinity | tojson }};
+
+const nitrate = {{ nitrate | tojson }};
+
+
+// CORAL COVER CHART
+
+new Chart(document.getElementById("coralChart"), {
+
+    type: "line",
+
+    data: {
+
+        labels: years,
+
+        datasets: [{
+
+            label: "Coral Cover Percentage",
+
+            data: coralCover,
+
+            borderColor: "#4cc9f0",
+
+            backgroundColor: "rgba(76, 201, 240, 0.2)",
+
+            borderWidth: 3,
+
+            tension: 0.3,
+
+            fill: true
+
+        }]
+    }
+
+});
+
+
+// TEMPERATURE CHART
+
+new Chart(document.getElementById("temperatureChart"), {
+
+    type: "bar",
+
+    data: {
+
+        labels: years,
+
+        datasets: [{
+
+            label: "Water Temperature (°C)",
+
+            data: waterTemperature,
+
+            backgroundColor: "#00b4d8",
+
+            borderWidth: 3
+
+        }]
+    }
+
+});
+
+
+// SALINITY CHART
+
+new Chart(document.getElementById("salinityChart"), {
+
+    type: "line",
+
+    data: {
+
+        labels: years,
+
+        datasets: [{
+
+            label: "Ocean Salinity",
+
+            data: salinity,
+
+            borderColor: "#90e0ef",
+
+            backgroundColor: "rgba(144, 224, 239, 0.2)",
+
+            borderWidth: 3,
+
+            tension: 0.3,
+
+            fill: true
+
+        }]
+    }
+
+});
+
+
+// NITRATE CHART
+
+new Chart(document.getElementById("nitrateChart"), {
+
+    type: "bar",
+
+    data: {
+
+        labels: years,
+
+        datasets: [{
+
+            label: "Nitrate Concentration",
+
+            data: nitrate,
+
+            backgroundColor: "#f72585",
+
+            borderWidth: 3
+
+        }]
+    }
+
+});
+
+</script>
+
+</body>
+
+</html>
